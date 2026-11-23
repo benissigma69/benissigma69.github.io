@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030408">
+<title>SWIRL Movies</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23030408'/%3E%3Cpath d='M12 8.5v15l12-7.5z' fill='%2335e5f3'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#030408;--line:rgba(255,255,255,.08);--line-hover:rgba(255,255,255,.18);
+  --text:#fff;--muted:#9299aa;--cyan:#35e5f3;--purple:#a47aff;--green:#70efb4;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;color:var(--text);font-family:var(--font);
+  background:radial-gradient(ellipse at 50% -15%,rgba(53,229,243,.12),transparent 45%),var(--bg);
+  overflow-x:hidden;-webkit-font-smoothing:antialiased
+}
+button,input{font:inherit}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#cursor{
+  display:none;position:fixed;top:0;left:0;width:7px;height:7px;border-radius:50%;
+  background:var(--cyan);box-shadow:0 0 10px rgba(53,229,243,.7);
+  pointer-events:none;z-index:99999;transform:translate(-50%,-50%)
+}
+@media(pointer:fine){#cursor{display:block}body,button,a,input{cursor:none}}
+.wrap{width:min(1180px,100%);margin:auto;padding:24px 24px 60px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 0 20px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}
+.brand-mark{width:28px;height:28px;color:var(--cyan);filter:drop-shadow(0 0 10px rgba(53,229,243,.5))}
+.brand-name{font-size:17px}
+.search{
+  width:min(320px,55vw);padding:12px 16px;border-radius:12px;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);outline:none
+}
+.search::placeholder{color:var(--muted)}
+.search:focus{border-color:rgba(53,229,243,.55);box-shadow:0 0 0 3px rgba(53,229,243,.1)}
+.hero{text-align:center;padding:76px 0 68px}
+.hero h1{font-size:clamp(42px,8vw,76px);line-height:1;letter-spacing:-4px;font-weight:900;margin-bottom:20px}
+.hero h1 span{
+  background:linear-gradient(120deg,var(--cyan),var(--purple) 55%,#ff5b9d);
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.hero p{max-width:580px;margin:auto;color:var(--muted);font-size:16px;line-height:1.7}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+.section-title{font-size:12px;font-weight:900;letter-spacing:4px;color:var(--muted);text-transform:uppercase}
+.section-title span{color:var(--text)}
+.count{border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:18px}
+.card{
+  position:relative;min-height:205px;padding:22px;overflow:hidden;display:flex;flex-direction:column;
+  text-decoration:none;color:var(--text);border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(145deg,rgba(18,22,35,.88),rgba(8,10,17,.88));
+  box-shadow:0 10px 30px rgba(0,0,0,.2);
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease
+}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.7;background:radial-gradient(circle at top right,rgba(53,229,243,.10),transparent 58%)}
+.card:hover{transform:translateY(-5px);border-color:var(--line-hover);box-shadow:0 20px 45px rgba(0,0,0,.4),0 0 24px rgba(53,229,243,.08)}
+.card-top,.card h2,.card p,.card-bottom{position:relative}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.movie-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:13px;color:var(--cyan);background:rgba(53,229,243,.07);border:1px solid rgba(53,229,243,.16)}
+.movie-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.status{padding:6px 9px;border:1px solid rgba(112,239,180,.2);border-radius:6px;color:var(--green);background:rgba(112,239,180,.05);font-size:9px;font-weight:900;letter-spacing:1.5px}
+.card h2{font-size:19px;line-height:1.25;letter-spacing:-.4px;margin-bottom:8px}
+.card p{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:22px}
+.card-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+.tag{color:var(--muted);font-size:9px;font-weight:800;letter-spacing:1.3px;border:1px solid var(--line);border-radius:6px;padding:6px 9px}
+.watch{display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:8px;color:#061014;background:var(--green);font-size:10px;font-weight:900;letter-spacing:1.3px;transition:background .2s,transform .2s}
+.card:hover .watch{background:#fff;transform:translateX(2px)}
+.watch svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.5}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 16px}
+footer{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-top:70px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:10px;font-weight:700;letter-spacing:1.5px}
+#player{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;background:#000}
+#player.open{display:flex}
+.player-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top,0px));background:#090a10}
+.player-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:14px}
+.control{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);border-radius:9px;padding:9px 12px;font-size:12px;font-weight:700}
+.control:hover{border-color:var(--line-hover);background:rgba(255,255,255,.1)}
+#stage{position:relative;flex:1;background:#000}
+#stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.hint{padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));color:var(--muted);background:#090a10;font-size:11px;text-align:center}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media(max-width:600px){
+  .wrap{padding:16px 16px 40px}nav{align-items:flex-start}.brand-name{font-size:15px}
+  .search{width:52vw;padding:10px 12px}.hero{text-align:left;padding:60px 0 48px}
+  .hero h1{letter-spacing:-2.5px}.hero p{font-size:14px;margin:0}
+  .grid{grid-template-columns:1fr}.card{min-height:185px}
+  footer{flex-direction:column;align-items:flex-start}
+  .player-bar{gap:6px;padding-left:10px;padding-right:10px}
+  .control{padding:8px 9px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="cursor" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <nav>
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2 2 7l10 5 10-5-10-5ZM2 17l10 5 10-5M2 12l10 5 10-5"/>
+      </svg>
+      <div class="brand-name">SWIRL <span style="color:var(--muted)">MOVIES</span></div>
+    </div>
+    <input class="search" id="search" type="search" placeholder="Search movies…" aria-label="Search movies">
+  </nav>
+
+  <header class="hero">
+    <h1>Your next <span>movie night.</span></h1>
+    <p>Browse the collection and choose a movie to watch. Select a card to open it in the player.</p>
+  </header>
+
+  <main>
+    <div class="section-head">
+      <h2 class="section-title">The <span>collection</span></h2>
+      <div class="count" id="count"></div>
+    </div>
+    <div class="grid" id="movies"></div>
+  </main>
+
+  <footer>
+    <div>SWIRL MOVIES</div>
+    <div>MADE FOR MOVIE NIGHT</div>
+  </footer>
+</div>
+
+<div id="player" role="dialog" aria-modal="true" aria-label="Movie player">
+  <div class="player-bar">
+    <div class="player-title" id="player-title"></div>
+    <button class="control" id="fullscreen" type="button">Fullscreen</button>
+    <button class="control" id="close" type="button">Close</button>
+  </div>
+  <div id="stage"></div>
+  <div class="hint">If the movie doesn’t load, check that the Drive file is shared with “Anyone with the link.”</div>
+</div>
+
+<script>
+"use strict";
+
+const MOVIES = [
+  ["1V3Bq0lrDQUxJay5DDs3gK69ZvRNb1j2u","Into the Spider-Verse"],
+  ["1Sd1l_LhKRp_2OE5gRJJyPubnZjJccLgQ","Across the Spider-Verse"],
+  ["1KGayMM6b3xZwLxPbPQ2RcTQMVMLCGioM","Penguins of Madagascar"],
+  ["1UsxNtlBxGFp955GwEB-s8wYJCA6bXt7e","Avengers: Endgame"],
+  ["1ZzXmsLbJ891kDKbSUlooix2hvugaasr1","Ice Age 5"],
+  ["1cxe_bbBMm6ANrPuYK6sOPTx6ZcnNDA2Y","Five Nights at Freddy’s"],
+  ["16qbI4SsI7sgv2osM_r6bGkNoj1gtjX6T","Five Nights at Freddy’s 2"],
+  ["1nmGDHktR96jkaYl2lf-d-XTtNtFh4PTv","Top Gun: Maverick"],
+  ["1KDDDkhqdiwnoXUw9aYc4WdBfprqPX6pE","Despicable Me"],
+  ["1bTG8tnEKRvWZnnwNRrHSwOC028Rr_Mrg","Despicable Me 2"],
+  ["1W_Wr8yBmz_lTq3c80Vqj1ZySqXHiQ6mF","Despicable Me 3"],
+  ["1siki1wYP3LpfjFpUT8Z9lJuJzl7MdBhX","Despicable Me 4"],
+  ["1ohXNP73ZyD2VISZZ0aV_rL2MSWskf9NX","Shrek"],
+  ["1xtr5zFmpt6iD89Tn8VthzEiBij89J9pZ","Shrek 2"],
+  ["1GrJxp4D9XrmYBG_bqRgp1UvQaapyjoV7","The Lion King"],
+  ["1-sT4cdDqG6tt4wI0ba7Z3FhDoX8ded8L","The Lion King 2"],
+  ["1-cJP_6uvuboesHkiYPgfIg49eKvsBsF0","Elf"],
+  ["1_N9iHDAM3RbU2a0GTfgcNXDGuZDT_yZ-","The Wild Robot"],
+  ["111DMVHuhGLLFunQ1ixi_OG8ui0ckXbfU","Shazam!"],
+  ["1LC17KNt1pxG1zJ43CwIBNGXaCN3cmLPc","Shazam! Fury of the Gods"],
+  ["17QTeEVPc-E4YsWm-tQ4toG-DpLefpx4E","Deadpool"],
+  ["1tF1C-2tktolFSAJaLG0C2sE_2sGyH3YI","Deadpool 2"],
+  ["1B_eiKUt7N5OxyUN9c37LG0pxcErP4yJ6","Deadpool and Wolverine"],
+  ["1iRN197XeJCQnZGza599ZTXsayEG1mdRB","Venom"],
+  ["1N6kL0SF4qR6wFpwfGIZUZjFnz3lQDGGz","Venom 2"],
+  ["1BhQDbp8lXDwS-Q-pq4axufeZI-5TklpR","It"],
+  ["1j2kFu1apjVp0E2_xojdiqASlQOc8RBit","The Lego Movie"],
+  ["1_sb4Ogn-0xQX3Znf21COpLMrfs_x6Nuv","The Lego Movie 2"],
+  ["1BEPGPg_iR7L5QFJ91SizjlA6khwj6j1e","Inside Out"],
+  ["148ae2JtLzIZwy-AKjtRgLZPNf3vEmQOE","Inside Out 2"],
+  ["1khAaDGsMt8pAGqtIPJERCqM_PgpiLShO","Moana 2"],
+  ["1h1hi-3Hn1awll6u51WQnGjkHqm3uJejF","Sonic the Hedgehog"],
+  ["1cXe1a5ueZU9U_QZBU1-XpgNK0s6wi4o6","Sonic the Hedgehog 2"],
+  ["1K88LvZ6q9KRwsdiVQ72Wrh5DQqWVLkd3","Barbie"],
+  ["1V9yPZr0YlrSthlfU2Df3mgrs9Mcnok4q","The Bad Guys 2"],
+  ["1etZlXVkk2dmSbB5m2J4EK80c7FggVF4V","Iron Man"],
+  ["1u1glpdPyZvJ1MAgTrxAnTrS8Wvys3Bdt","Iron Man 2"],
+  ["1f7AlYvxrURwU7138fr2CzyTmN0qK43rp","Iron Man 3"],
+  ["1ApUHMkZM-j3vM-rSG-kvjk3KuvJNAsXp","The Flash"],
+  ["1q5wcbuy536XQKTBAF7ImApMAlNMVHM5T","Detective Pikachu"],
+  ["1v2xqKQcAvndfcqsctZH73NR2AjFXsrUr","Space Jam"],
+  ["1J0qrB84b2-uI9Trqk9rPRHZvPuH_gdOK","Pixels"],
+  ["12UeDOq7tCcbfvEo_EtzkL3Gxho45UOl4","Twisters"],
+  ["1HYeIrbf8A-vfvJsvYP59AQzG9l8nt03h","Zootopia"],
+  ["10lys4xAmzALt_F081ej_9oP3i7Lm1Qgq","Zootopia 2"],
+  ["1uF72lGglIGHt-bkPY_PQXcrk1ja0JzZ7","Back to the Future"],
+  ["1vmA2LTkSzbtUJve8TTy2UVkPAfHMtGwK","Back to the Future Part II"],
+  ["16A4hzHFTcNduq6F-u4zQw7iTha5aEKD-","Back to the Future Part III"],
+  ["1Kl4ieKALPoEYbllsRy7V8AYiPtJATg7W","The Lorax"],
+  ["1XZrELbZbBqHShrCiPr4I4_pmOeT_gvwY","The Incredibles"],
+  ["1XZ0pSe4bccOpJeF_VkXhkOhxQ3Tzp8RB","The Incredibles 2"],
+  ["1hGiXjHisQxkhja8j0vWsbGe-Q3ZLrpKU","K-Pop Demon Hunters"],
+  ["1Sr1dIisyBJgnCbW4WrgSIcLO8uiNSTv2","The Super Mario Bros. Movie 2"],
+  ["1sLaurV8J6Xk425GsnGPUNSQTLbufo4UQ","The Mitchells vs. the Machines"],
+  ["1uCRRJZj1GAaweX996uHbF2zxPoessmGW","Alvin and the Chipmunks"],
+  ["1AiuhAubyrKVmqpu3OfM1sonhRJrzw5v6","The Bee Movie"],
+  ["1bJMKhvzwuVfAYECLheyA_h38T9oYvkgX","Harry Potter and the Sorcerer’s Stone"],
+  ["1AC6j5pNVDl6fcvdT3e3hsAUkkBU-o3xD","Harry Potter and the Chamber of Secrets"],
+  ["1Zu15ykGtc1xxKIKfAeUV_L1vAbCt--zO","Harry Potter and the Prisoner of Azkaban"],
+  ["1yYxqmSv99zFBsJkT0cZYd4C4PTNC9bUU","Harry Potter and the Goblet of Fire"],
+  ["1eVK_s8Sp-Gvv1J65ocyLbwyqC7vkuoFK","Harry Potter and the Order of the Phoenix"],
+  ["1QfAnvJtU3oR7IV2CrN2qRx4vFThjbbe1","Harry Potter and the Half-Blood Prince"],
+  ["17UlhT2qVX10O8AksEEdWuaUqoVF78-oH","Harry Potter and the Deathly Hallows – Part 1"],
+  ["16jXkeJny6L8MrC_7issz4AtANAzNDJqw","Harry Potter and the Deathly Hallows – Part 2"],
+  ["1VcUlwoH5kBsHK6vYEMYMJuhpYgTCng20","Luca"],
+  ["1kjVDdXtZ3-O0SndMHeIwMXe4jNZJ4w2C","Ratatouille"],
+  ["194M4dGCwh1hTxVM1-_axnLSdt4trnbK2","Coco"],
+  ["1l7dSSnBmw9Fnku5lxl7zYk7CsQa4JU3d","Home Alone"],
+  ["1sH3RXs-OiYr7ROKCtmB5miWVpX9G2b4Q","Home Alone 2: Lost in New York"]
+];
+
+const moviesEl=document.getElementById("movies");
+const searchEl=document.getElementById("search");
+const countEl=document.getElementById("count");
+const player=document.getElementById("player");
+
+function escapeHTML(text){
+  return text.replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
+
+function renderMovies(query=""){
+  const q=query.trim().toLowerCase();
+  const results=MOVIES.map((movie,index)=>({movie,index}))
+    .filter(({movie})=>movie[1].toLowerCase().includes(q));
+
+  countEl.textContent=`${results.length} MOVIES`;
+
+  if(!results.length){
+    moviesEl.innerHTML='<p class="empty">No movies found. Try another search.</p>';
+    return;
+  }
+
+  moviesEl.innerHTML=results.map(({movie,index})=>`
+    <a class="card" href="#" data-index="${index}" aria-label="Watch ${escapeHTML(movie[1])}">
+      <div class="card-top">
+        <div class="movie-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></svg>
+        </div>
+        <span class="status">AVAILABLE</span>
+      </div>
+      <h2>${escapeHTML(movie[1])}</h2>
+      <p>Open this movie in the SWIRL player.</p>
+      <div class="card-bottom">
+        <span class="tag">MOVIE ${String(index+1).padStart(2,"0")}</span>
+        <span class="watch">WATCH
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </span>
+      </div>
+    </a>
+  `).join("");
+}
+
+function openMovie(index){
+  const [id,title]=MOVIES[index];
+  document.getElementById("player-title").textContent=title;
+  document.getElementById("stage").innerHTML=
+    `<iframe src="https://drive.google.com/file/d/${id}/preview" allow="autoplay; fullscreen" allowfullscreen title="${escapeHTML(title)}"></iframe>`;
+  player.classList.add("open");
+  document.getElementById("close").focus();
+}
+
+function closeMovie(){
+  player.classList.remove("open");
+  document.getElementById("stage").replaceChildren();
+}
+
+moviesEl.addEventListener("click",event=>{
+  const card=event.target.closest(".card");
+  if(!card)return;
+  event.preventDefault();
+  openMovie(Number(card.dataset.index));
+});
+
+searchEl.addEventListener("input",()=>renderMovies(searchEl.value));
+document.getElementById("close").addEventListener("click",closeMovie);
+document.getElementById("fullscreen").addEventListener("click",()=>{
+  const stage=document.getElementById("stage");
+  if(stage.requestFullscreen)stage.requestFullscreen().catch(()=>{});
+});
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&player.classList.contains("open"))closeMovie();
+});
+
+const cursor=document.getElementById("cursor");
+if(window.matchMedia("(pointer:fine)").matches){
+  document.addEventListener("mousemove",event=>{
+    cursor.style.left=event.clientX+"px";
+    cursor.style.top=event.clientY+"px";
+  });
+}
+
+renderMovies();
+
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+let stars=[];
+
+function resizeStars(){
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=window.innerWidth*dpr;
+  canvas.height=window.innerHeight*dpr;
+  canvas.style.width=window.innerWidth+"px";
+  canvas.style.height=window.innerHeight+"px";
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  stars=Array.from({length:Math.min(130,Math.floor(window.innerWidth/9))},()=>({
+    x:Math.random()*window.innerWidth,
+    y:Math.random()*window.innerHeight,
+    r:Math.random()*1.2+.2,
+    phase:Math.random()*Math.PI*2,
+    alpha:Math.random()*.45+.1
+  }));
+}
+
+function drawStars(time){
+  ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+  for(const star of stars){
+    const alpha=star.alpha*(.55+.45*Math.sin(time*.001+star.phase));
+    ctx.beginPath();
+    ctx.arc(star.x,star.y,star.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(190,215,255,${alpha})`;
+    ctx.fill();
+  }
+  requestAnimationFrame(drawStars);
+}
+
+window.addEventListener("resize",resizeStars);
+resizeStars();
+requestAnimationFrame(drawStars);
+</script>
+</body>
+</html>
