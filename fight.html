@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fight (1).mp3 — SWIRL Audio</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E">
+
+  <style>
+    :root {
+      --teal: #147d78;
+      --deep: #173c49;
+      --ink: #183940;
+      --lime: #d7f078;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: "Courier New", monospace;
+      background:
+        radial-gradient(ellipse at 12% 12%, #f5fff8 0, transparent 38%),
+        radial-gradient(ellipse at 90% 85%, #8ed9c5 0, transparent 38%),
+        linear-gradient(140deg, #d8f3ee, #a8e1d3 55%, #79cbb9);
+      background-size: 180% 180%;
+      animation: background-drift 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes background-drift {
+      from { background-position: 0% 0%; }
+      to { background-position: 100% 100%; }
+    }
+
+    .page {
+      width: min(800px, 100%);
+      position: relative;
+    }
+
+    .brand {
+      margin-bottom: 18px;
+      color: #285c5a;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+
+    .brand span { color: var(--teal); }
+
+    .panel {
+      position: relative;
+      isolation: isolate;
+      padding: clamp(24px, 5vw, 52px);
+      border: 1px solid #ffffffd0;
+      border-radius: 22px;
+      background: #f3fff2ad;
+      box-shadow: 0 18px 55px #276b5b25, inset 0 1px #fff;
+      text-align: center;
+      backdrop-filter: blur(12px);
+    }
+
+    .panel::before {
+      content: "♪  ♫  ♪  ♫  ♪  ♫  ♪  ♫  ♪  ♫  ♪  ♫  ♪  ♫";
+      position: absolute;
+      z-index: -1;
+      inset: 10px;
+      display: grid;
+      place-items: start center;
+      padding-top: 8px;
+      border: 1px dashed #42a58c55;
+      border-radius: 16px;
+      color: #147d7820;
+      font-size: 15px;
+      letter-spacing: 12px;
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: #357e72;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+
+    h1 {
+      margin: 0;
+      color: #193d49;
+      font-size: clamp(42px, 9vw, 82px);
+      line-height: .96;
+      letter-spacing: -5px;
+    }
+
+    h1 span {
+      color: var(--teal);
+      text-shadow: 0 5px 0 #a9e5d1;
+    }
+
+    .intro {
+      margin: 18px auto 20px;
+      color: #52766e;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .track-info {
+      margin: 0 auto 20px;
+      color: #285c5a;
+      font-size: 11px;
+      font-weight: bold;
+      line-height: 1.8;
+      letter-spacing: 1px;
+    }
+
+    .waveform {
+      height: 36px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      margin: 0 auto 20px;
+    }
+
+    .waveform span,
+    .equalizer span {
+      width: 4px;
+      border-radius: 5px;
+      background: linear-gradient(to top, var(--teal), #b5d957);
+      animation: wave .8s ease-in-out infinite alternate;
+    }
+
+    .waveform span:nth-child(3n) { animation-delay: -.4s; }
+    .waveform span:nth-child(2n) { animation-delay: -.2s; }
+
+    @keyframes wave {
+      from { transform: scaleY(.35); }
+      to { transform: scaleY(1); }
+    }
+
+    .player {
+      width: min(560px, 100%);
+      margin: 0 auto;
+      padding: 12px;
+      border: 4px solid #68bfa5;
+      border-radius: 16px;
+      background: var(--deep);
+      box-shadow: 0 0 0 4px #ffffff80, 0 18px 42px #285c5240;
+      transition: box-shadow .25s ease, transform .25s ease;
+    }
+
+    .player:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 0 0 4px #ffffff80,
+        0 0 24px #62c6a1b0,
+        0 18px 42px #285c5240;
+    }
+
+    .player-label {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 2px 0 12px;
+      color: #f2fff8;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      animation: label-color 5s ease-in-out infinite alternate;
+    }
+
+    @keyframes label-color {
+      from { color: #f2fff8; }
+      to { color: var(--lime); }
+    }
+
+    .equalizer {
+      height: 17px;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .equalizer span { width: 3px; }
+    .equalizer span:nth-child(2n) { animation-delay: -.3s; }
+    .equalizer span:nth-child(3n) { animation-delay: -.55s; }
+
+    iframe {
+      display: block;
+      width: 100%;
+      height: 160px;
+      border: 0;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .note {
+      max-width: 480px;
+      margin: 20px auto 0;
+      color: #52766e;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 520px) {
+      body { padding: 14px; }
+      h1 { letter-spacing: -3px; }
+      iframe { height: 150px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <div class="brand">✦ <span>SWIRL</span> / AUDIO ARCADE</div>
+
+    <section class="panel">
+      <p class="eyebrow">WELCOME TO THE SOUND ARCADE</p>
+      <h1>LISTEN TO<br><span>FIGHT(1).MP3</span></h1>
+      <p class="intro">Play your track right here on this page.</p>
+
+      <p class="track-info">NOW PLAYING<br>FIGHT (1).MP3</p>
+
+      <div class="waveform" aria-hidden="true">
+        <span style="height:13px"></span><span style="height:23px"></span>
+        <span style="height:16px"></span><span style="height:29px"></span>
+        <span style="height:18px"></span><span style="height:32px"></span>
+        <span style="height:14px"></span><span style="height:25px"></span>
+        <span style="height:19px"></span><span style="height:32px"></span>
+        <span style="height:15px"></span><span style="height:24px"></span>
+        <span style="height:12px"></span>
+      </div>
+
+      <div class="player">
+        <p class="player-label">
+          <span class="equalizer" aria-hidden="true">
+            <span style="height:8px"></span><span style="height:15px"></span>
+            <span style="height:10px"></span><span style="height:17px"></span>
+          </span>
+          ✦ SWIRL SOUND SYSTEM ✦
+          <span class="equalizer" aria-hidden="true">
+            <span style="height:8px"></span><span style="height:15px"></span>
+            <span style="height:10px"></span><span style="height:17px"></span>
+          </span>
+        </p>
+
+        <iframe
+          src="https://drive.google.com/file/d/1cwexzfcTNGe3z5Hu7rNXyVHq2UHwkGr0/preview"
+          title="Play or pause Fight (1).mp3"
+          allow="autoplay"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <p class="note">🔥 W REHEATS 🔥</p>
+    </section>
+  </main>
+</body>
+</html>
